@@ -1,0 +1,4 @@
+# dsh-apple-design-skill bundle layer: register the packaged Apple design skill.
+- insert:
+    - id: dsh-apple-design-skill
+      name: dsh-apple-design-skill

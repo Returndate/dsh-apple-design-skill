@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Apple design skill">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1c1e"/>
+      <stop offset="1" stop-color="#000000"/>
+    </linearGradient>
+    <radialGradient id="orb" cx="32%" cy="26%" r="72%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset=".18" stop-color="#ffffff" stop-opacity=".38"/>
+      <stop offset=".5" stop-color="#8fb7ff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#0a84ff" stop-opacity=".05"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="64" y="64" width="384" height="384" rx="86" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="4"/>
+  <circle cx="256" cy="244" r="118" fill="url(#orb)" stroke="#ffffff" stroke-opacity=".55" stroke-width="3"/>
+  <circle cx="256" cy="244" r="82" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+  <path d="M160 392h192" stroke="#ffffff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="214" cy="202" r="20" fill="#ffffff" fill-opacity=".9"/>
+</svg>
