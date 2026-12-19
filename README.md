@@ -44,6 +44,7 @@
 - `references/web-motion-cookbook.md`：可执行的网页动效手册：首屏 stagger、媒体揭示、IntersectionObserver reveal、滚动视差、导航/Sheet 过渡、徽标/Toast 反馈、降级与性能检查
 - `references/navigation-menus.md`：Apple 风格导航系统：桌面 Global Nav、移动 Tab bar、菜单 Sheet、Footer、商品分类筛选与完整菜单清单
 - `references/apple-official-motion-notes.md`：Apple 官方动效资料（HIG Motion、WWDC18 803、WWDC24 10145、WWDC23 10158、SwiftUI spring 文档）可用要点与 Web 迁移
+- `references/apple-official-whats-new-2026.md`：2026 下半年 Apple HIG 更新要点：Liquid Glass regular/clear、iPhone Duo、macOS 触控、Widgets / Live Activities、Branding / App icons 与 2026 Design Resources
 - `references/apple-official-typography-notes.md`：Apple 官方字体/排版资料（HIG Typography、Apple Fonts、SF Pro 光学尺寸）与中文 Web 排版规则、AI 模板排版反模式
 - `references/interaction-affordance.md`：可点击/不可点击规则、按钮层级、Apple Store 风格多级 flyout 与移动 nested accordion、弹层滚动条位移修复
 - `references/apple-official-store-flyout.md`：Apple Store 官网 globalnav flyout 的实际测量、帘幕模糊、高度/链接动效与移动端全屏菜单观察记录
@@ -51,7 +52,7 @@
 
 ## 版本
 
-当前插件版本 0.9.0。整合了 Apple HIG（2026-12 抓取）、HIG 配色/排版/组件/无障碍、Apple.com 页面设计规范、弹簧/连续性网页动效手册、官方动效/排版/组件资料、Apple Store globalnav flyout 实测、多级导航菜单、交互可发现性、Sheet/购物袋 QA、iOS 26 Liquid Glass、pre-iOS 26（iOS 18 及更早）旧版约定、SF Pro tracking 表、Apple Design Resources 和可视化设置页。
+当前插件版本 0.10.0。整合了 Apple HIG（2026-12-20 抓取）、HIG 配色/排版/组件/无障碍、2026 下半年更新（iOS 27 / macOS 27、iPhone Duo、触控 Mac、Widgets / Live Activities、Branding / App icons）、Apple.com 页面设计规范、弹簧/连续性网页动效手册、官方动效/排版/组件资料、Apple Store globalnav flyout 实测、多级导航菜单、交互可发现性、Sheet/购物袋 QA、iOS 26 Liquid Glass、pre-iOS 26（iOS 18 及更早）旧版约定、SF Pro tracking 表、Apple Design Resources 和可视化设置页。
 
 页面交付门槛：不能只有配色正确但动效贫乏、菜单只有购物袋；必须提供动效故事板、首屏/滚动/交互/弹层/状态反馈，以及完整的桌面+移动导航与真实分类入口。
 

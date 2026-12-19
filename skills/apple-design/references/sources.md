@@ -54,6 +54,7 @@
 - `apple-official-motion-notes.md`：官方动效资料摘录与 Web 迁移（HIG Motion / WWDC18 803 / WWDC24 10145 / WWDC23 10158 / SwiftUI spring）
 - `apple-official-store-flyout.md`：Apple Store globalnav flyout 的实际测量（1440×900 / 375×812）、帘幕、高度/链接动效和移动端全屏菜单观察
 - `apple-official-components-notes.md`：官方 HIG 组件与无障碍资料（Buttons / Menus / Pull-down / Pop-up / Sheets / Disclosure / Segmented / Tab bars / Accessibility / Apple Design Resources）的 Web 可用要点
+- `apple-official-whats-new-2026.md`：Apple Design What’s New（2026-06 至 2026-11）与对应 HIG 更新：Liquid Glass 变体、iPhone Duo、macOS 触控、Widgets/Live Activities、Branding/App icons、2026 Design Resources
 - `apple-official-typography-notes.md`：官方字体/排版资料（HIG Typography / Apple Fonts / SF Pro 光学尺寸）与中文 Web 排版规则、AI 模板排版反模式
 - `web-motion-cookbook.md`：可执行动效配方（首屏 stagger、media reveal、spring 平滑滚动与指针响应、zoom 连续性、Sheet 过渡、购物袋 QA）
 - `navigation-menus.md`：导航/菜单/Sheet/购物袋 QA 清单
