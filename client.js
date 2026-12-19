@@ -10,6 +10,8 @@ window.__ModuleLoader__.load({
       .dsa-settings { max-width: 720px; padding: 0 0 48px; color: var(--dsw-alias-label-primary); }
       .dsa-head h2 { margin: 0; font-size: 20px; line-height: 1.3; font-weight: 600; }
       .dsa-head p { margin: 8px 0 0; color: var(--dsw-alias-label-secondary); font-size: 13px; line-height: 1.6; }
+      .dsa-group { margin-top: 24px; }
+      .dsa-group-title { margin: 0 0 4px 2px; color: var(--dsw-alias-label-secondary); font-size: 12px; font-weight: 500; line-height: 16px; }
       .dsa-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 18px 0; border-bottom: .5px solid var(--dsw-alias-border-l2, rgba(120,120,128,.25)); }
       .dsa-row-text { min-width: 0; flex: 1; }
       .dsa-title { font-size: 14px; line-height: 20px; }
@@ -81,8 +83,8 @@ window.__ModuleLoader__.load({
     }
 
     const MODE_OPTIONS = [['auto', '自动'], ['apple-com', 'Apple.com'], ['ios18', 'iOS 18'], ['ios26', 'iOS 26']]
-    const LANGUAGE_OPTIONS = [['auto', '自动'], ['zh', '简体中文'], ['en', 'English']]
-    const MOTION_OPTIONS = [['full', '完整'], ['reduced', '精简'], ['minimal', '最少']]
+    const LANGUAGE_OPTIONS = [['auto', '跟随输入'], ['zh', '简体中文'], ['en', 'English']]
+    const MOTION_OPTIONS = [['full', '完整'], ['reduced', '精简'], ['minimal', '仅必要']]
 
     function AppleSettingsPage({ form }) {
       const snapshot = useFormState(form)
@@ -99,10 +101,10 @@ window.__ModuleLoader__.load({
         setError('')
         try {
           const accepted = await form.set(field, next)
-          if (accepted) setNotice('已保存')
-          else setError('保存失败，请重试。')
+          if (accepted) setNotice('已保存。')
+          else setError('未能保存。请重试。')
         } catch (_error) {
-          setError('保存失败，请重试。')
+          setError('未能保存。请重试。')
         } finally {
           setBusy(null)
         }
@@ -110,23 +112,29 @@ window.__ModuleLoader__.load({
 
       let body
       if (snapshot.status === 'loading') {
-        body = h('p', { className: 'dsa-empty' }, '正在读取设置…')
+        body = h('p', { className: 'dsa-empty' }, '正在载入…')
       } else if (snapshot.status === 'unavailable') {
-        body = h('p', { className: 'dsa-empty' }, '当前 profile 没有提供 Apple 设计插件配置。')
+        body = h('p', { className: 'dsa-empty' }, '没有可修改的配置。')
       } else if (!snapshot.writable) {
-        body = h('p', { className: 'dsa-empty' }, '当前部署的设置为只读，暂时不能在这里修改。')
+        body = h('p', { className: 'dsa-empty' }, '此配置为只读。')
       } else {
         body = [
-          h(Row, { key: 'mode', title: '默认风格', description: '自动会根据请求判断；Apple.com 用于营销/电商页，iOS 18 不包含 iOS 26 悬浮玻璃，iOS 26 使用 Liquid Glass 当前规范。' },
-            h(Segmented, { value: value.mode || 'auto', options: MODE_OPTIONS, disabled, onChange: (next) => commit('mode', next), label: '默认风格' })),
-          h(Row, { key: 'language', title: '输出语言', description: '自动跟随用户语言；也可以固定为简体中文或 English。' },
-            h(Segmented, { value: value.language || 'auto', options: LANGUAGE_OPTIONS, disabled, onChange: (next) => commit('language', next), label: '输出语言' })),
-          h(Row, { key: 'motion', title: '动效强度', description: '完整 = 弹簧、滚动、弹层与导航动效；精简 = 保留必要反馈；最少 = 仅保留状态变化。' },
-            h(Segmented, { value: value.motion || 'full', options: MOTION_OPTIONS, disabled, onChange: (next) => commit('motion', next), label: '动效强度' })),
-          h(Row, { key: 'strict', title: '严格交付门槛', description: '开启后强制执行全部动效、导航、排版、交互可发现性、组件与无障碍检查；关闭后保留核心质量要求，适合小型或低风险任务。' },
-            h(Switch, { checked: value.strict !== false, onChange: (next) => commit('strict', next), disabled, label: '严格交付门槛' })),
-          h(Row, { key: 'officialNotes', title: '优先参考官方资料', description: '开启后优先查阅随插件打包的 Apple 官方资料摘要，并在结果中引用对应依据。' },
-            h(Switch, { checked: value.officialNotes !== false, onChange: (next) => commit('officialNotes', next), disabled, label: '优先参考官方资料' })),
+          h('div', { className: 'dsa-group', key: 'group-default' },
+            h('h3', { className: 'dsa-group-title' }, '默认'),
+            h(Row, { title: '默认规范', description: '自动按需求选择。Apple.com 用于网页，iOS 18 与 iOS 26 用于应用界面。' },
+              h(Segmented, { value: value.mode || 'auto', options: MODE_OPTIONS, disabled, onChange: (next) => commit('mode', next), label: '默认规范' })),
+            h(Row, { title: '回复语言', description: '选择固定语言，或跟随用户输入。' },
+              h(Segmented, { value: value.language || 'auto', options: LANGUAGE_OPTIONS, disabled, onChange: (next) => commit('language', next), label: '回复语言' })),
+          ),
+          h('div', { className: 'dsa-group', key: 'group-delivery' },
+            h('h3', { className: 'dsa-group-title' }, '交付'),
+            h(Row, { title: '动效', description: '完整包含滚动、弹簧与过渡；精简保留必要反馈；仅必要只保留状态变化。' },
+              h(Segmented, { value: value.motion || 'full', options: MOTION_OPTIONS, disabled, onChange: (next) => commit('motion', next), label: '动效' })),
+            h(Row, { title: '严格检查', description: '启用全部设计检查。关闭后只保留核心项。' },
+              h(Switch, { checked: value.strict !== false, onChange: (next) => commit('strict', next), disabled, label: '严格检查' })),
+            h(Row, { title: '引用官方资料', description: '在回答中标出 Apple 官方依据。' },
+              h(Switch, { checked: value.officialNotes !== false, onChange: (next) => commit('officialNotes', next), disabled, label: '引用官方资料' })),
+          ),
         ]
       }
 
@@ -134,7 +142,7 @@ window.__ModuleLoader__.load({
         h('style', null, CSS),
         h('div', { className: 'dsa-head' },
           h('h2', null, 'Apple 设计'),
-          h('p', null, '配置 Apple 设计技能的默认工作方式。修改会保存到当前 DSH profile，并立即刷新技能内容。'),
+          h('p', null, '选择默认规范与输出偏好。更改立即用于之后的 Apple 设计任务。'),
         ),
         body,
         notice ? h('p', { className: 'dsa-notice', role: 'status' }, notice) : null,
