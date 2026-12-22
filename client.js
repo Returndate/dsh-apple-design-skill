@@ -82,7 +82,7 @@ window.__ModuleLoader__.load({
       )
     }
 
-    const MODE_OPTIONS = [['auto', '自动'], ['apple-com', 'Apple.com'], ['ios18', 'iOS 18'], ['ios26', 'iOS 26']]
+    const MODE_OPTIONS = [['auto', '自动'], ['apple-com', 'Apple.com'], ['ios18', 'iOS 18']]
     const LANGUAGE_OPTIONS = [['auto', '跟随输入'], ['zh', '简体中文'], ['en', 'English']]
     const MOTION_OPTIONS = [['full', '完整'], ['reduced', '精简'], ['minimal', '仅必要']]
 
@@ -121,7 +121,7 @@ window.__ModuleLoader__.load({
         body = [
           h('div', { className: 'dsa-group', key: 'group-default' },
             h('h3', { className: 'dsa-group-title' }, '默认'),
-            h(Row, { title: '默认规范', description: '自动按需求选择。Apple.com 用于网页，iOS 18 与 iOS 26 用于应用界面。' },
+            h(Row, { title: '默认规范', description: '自动按需求选择。Apple.com 用于网页，iOS 18 用于应用界面。' },
               h(Segmented, { value: value.mode || 'auto', options: MODE_OPTIONS, disabled, onChange: (next) => commit('mode', next), label: '默认规范' })),
             h(Row, { title: '回复语言', description: '选择固定语言，或跟随用户输入。' },
               h(Segmented, { value: value.language || 'auto', options: LANGUAGE_OPTIONS, disabled, onChange: (next) => commit('language', next), label: '回复语言' })),
@@ -154,12 +154,10 @@ window.__ModuleLoader__.load({
       inject: ['slots', 'configForms'],
       apply(ctx) {
         const form = ctx.configForms.get(ENTRY_ID)
-        ctx.effect(() => ctx.configForms.whileServed([ENTRY_ID], () =>
-          ctx.slots.inject('settings.section', () =>
-            ctx.slots.register(
-              { name: 'settings.section', id: 'apple-design', order: 35, label: 'Apple 设计' },
-              () => h(AppleSettingsPage, { form }),
-            ),
+        ctx.effect(() => ctx.slots.inject('settings.section', () =>
+          ctx.slots.register(
+            { name: 'settings.section', id: 'apple-design', order: 35, label: 'Apple 设计' },
+            () => h(AppleSettingsPage, { form }),
           ),
         ), 'dsh-apple-design-skill: settings page')
       },

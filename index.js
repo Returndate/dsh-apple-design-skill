@@ -9,7 +9,7 @@ export const name = 'dsh-apple-design-skill'
 export const inject = ['skills']
 
 export const Config = z.object({
-  mode: z.union(['auto', 'apple-com', 'ios18', 'ios26']).default('auto').volatile(),
+  mode: z.union(['auto', 'apple-com', 'ios18']).default('auto').volatile(),
   language: z.union(['auto', 'zh', 'en']).default('auto').volatile(),
   motion: z.union(['full', 'reduced', 'minimal']).default('full').volatile(),
   strict: z.boolean().default(true).volatile(),
@@ -20,10 +20,9 @@ const packageRoot = dirname(fileURLToPath(import.meta.url))
 const skillRoot = join(packageRoot, 'skills', 'apple-design')
 
 const MODE_HINT = {
-  auto: 'Infer from the request: Apple.com / marketing / e-commerce pages use Apple.com rules; iOS 18 or earlier uses pre-iOS 26 rules; iOS 26 / Liquid Glass uses current HIG; otherwise blend current HIG and Apple.com.',
+  auto: 'Infer from the request: Apple.com / marketing / e-commerce pages use Apple.com rules; standard app UI uses iOS 18-style surfaces and HIG interaction patterns. Use standard materials; do not attempt bespoke Liquid Glass replication.',
   'apple-com': 'Treat the deliverable as an Apple.com-style marketing or e-commerce page: global nav, flyout, large imagery, and scroll choreography.',
-  ios18: 'Target iOS 18 and earlier: full-width 44pt navigation, 49pt tab bar, and no iOS 26 floating glass islands.',
-  ios26: 'Target iOS 26 Liquid Glass: separate the content layer and the floating glass functional layer; follow current HIG.',
+  ios18: 'Target iOS 18-style standard surfaces and system interactions: full-width 44pt navigation, 49pt tab bar, clear layered hierarchy, and no floating glass islands.',
 }
 
 const LANGUAGE_HINT = {
@@ -63,9 +62,10 @@ function settingsBlock(config) {
 These defaults come from the DSH **Settings → Apple 设计** page and override the skill's generic defaults when the user has not stated a preference.
 
 - Style mode: **${mode}** — ${MODE_HINT[mode] ?? MODE_HINT.auto}
+- Surface baseline: standard Apple-like surfaces and system controls. Do not attempt custom Liquid Glass replication.
 - Reply language: **${language}** — ${LANGUAGE_HINT[language] ?? LANGUAGE_HINT.auto}
 - Motion level: **${motion}** — ${MOTION_HINT[motion] ?? MOTION_HINT.full}
-- Strict delivery gate: **${strict ? 'on' : 'balanced'}** — ${strict ? 'Keep every motion, navigation, typography, affordance, component, and accessibility gate in force.' : 'Keep the core Apple quality bar, while allowing a lighter treatment for small or low-risk deliverables.'}
+- Strict delivery gate: **${strict ? 'on' : 'balanced'}** — ${strict ? 'Keep every motion, navigation, typography, affordance, component, and accessibility gate in force.' : 'Keep the core Apple quality bar while allowing a lighter treatment.'}
 - Official reference notes: **${officialNotes ? 'on' : 'off'}** — ${officialNotes ? 'Consult the bundled official Apple notes before design decisions; cite them in the final report.' : 'Rely on the skill summary; still avoid inventing rules or contradicting the bundled references.'}
 `
 }
@@ -94,7 +94,7 @@ export function apply(ctx, config) {
       source: 'bundled',
       description:
         description ??
-        "Apply Apple's current design language (Human Interface Guidelines + Liquid Glass) to app UI and Apple.com-style marketing pages.",
+        "Apply Apple's Human Interface Guidelines and standard UI interaction patterns to app UI and Apple.com-style marketing pages.",
       content: body + settingsBlock(config),
       resourceBase: { kind: 'directory', path: skillRoot },
     })

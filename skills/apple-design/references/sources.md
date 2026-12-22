@@ -56,6 +56,7 @@
 - `apple-official-components-notes.md`：官方 HIG 组件与无障碍资料（Buttons / Menus / Pull-down / Pop-up / Sheets / Disclosure / Segmented / Tab bars / Accessibility / Apple Design Resources）的 Web 可用要点
 - `apple-official-whats-new-2026.md`：Apple Design What’s New（2026-06 至 2026-11）与对应 HIG 更新：Liquid Glass 变体、iPhone Duo、macOS 触控、Widgets/Live Activities、Branding/App icons、2026 Design Resources
 - `apple-official-writing-settings-notes.md`：HIG Writing / Settings 的文案与设置结构规则：短标签、只描述开启状态、错误/空状态、分组与 AI 味反模式
+- `apple-official-wwdc2026-ui-notes.md`：WWDC26 第三方应用 UI 与系统交互要点（Session 278/269/251/272/277/223）
 - `apple-official-typography-notes.md`：官方字体/排版资料（HIG Typography / Apple Fonts / SF Pro 光学尺寸）与中文 Web 排版规则、AI 模板排版反模式
 - `web-motion-cookbook.md`：可执行动效配方（首屏 stagger、media reveal、spring 平滑滚动与指针响应、zoom 连续性、Sheet 过渡、购物袋 QA）
 - `navigation-menus.md`：导航/菜单/Sheet/购物袋 QA 清单

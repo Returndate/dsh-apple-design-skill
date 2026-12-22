@@ -1,7 +1,7 @@
 {
   "name": "dsh-apple-design-skill",
-  "version": "0.10.1",
-  "description": "Apple design skill for DeepSeek Harness: HIG color/typography/components/accessibility, Liquid Glass, 2026 HIG updates (iPhone Duo, touch Mac, widgets/Live Activities, icon formats), Apple.com marketing design, spring/continuity motion, official Apple notes, Apple Store flyout observations, interactive settings page, and Apple Design Resources.",
+  "version": "0.11.0",
+  "description": "Apple design skill for DeepSeek Harness: HIG color/typography/components/accessibility, standard Apple-like surfaces, WWDC26 UI and system interaction notes, 2026 HIG updates (iPhone Duo, touch Mac, widgets/Live Activities, icon formats), Apple.com marketing design, spring/continuity motion, official Apple notes, Apple Store flyout observations, interactive settings page, and Apple Design Resources.",
   "type": "module",
   "main": "index.js",
   "icon": "./icon.png",

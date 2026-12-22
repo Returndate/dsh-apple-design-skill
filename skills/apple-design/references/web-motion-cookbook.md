@@ -260,3 +260,72 @@ Apple Store 桌面 flyout 不是两栏选择器，而是全宽分组面板：第
 - [ ] 是否没有伪造进度条 / HUD / 顶部滚动进度线？
 - [ ] `prefers-reduced-motion` 下是否无动画、无内容隐藏、delay 归零？
 - [ ] 375 / 768 / 1280 下没有动画导致的横向滚动或布局抖动？
+
+## 11. 动效曲线与弹簧参数库
+
+下面的曲线以 CSS `cubic-bezier(x1,y1,x2,y2)` 表示；y 可大于 1（轻微回弹）或小于 0（轻微预拉）。先选曲线语义，再选时长；不要全站只用一个 `ease`。
+
+### CSS 曲线
+
+| 名称 | 曲线 | 典型时长 | 用途 |
+|---|---|---|---|
+| Standard ease-in-out | `cubic-bezier(.4,0,.2,1)` | 200–320ms | 通用属性变化、颜色/透明度 |
+| Apple site ease | `cubic-bezier(.28,.11,.32,1)` | 250–450ms | Apple.com 风格页面默认 ease |
+| Enter / soft out | `cubic-bezier(.16,1,.3,1)` | 500–900ms | 首屏文字、面板进入、章节 reveal |
+| Soft out | `cubic-bezier(.2,.8,.2,1)` | 240–400ms | 内容/控件进入，快起慢停 |
+| Sheet settle | `cubic-bezier(.32,.72,0,1)` | 360–480ms | 底部 Sheet、移动菜单上滑 |
+| iOS flyout | `cubic-bezier(.4,0,.6,1)` | 240–320ms | 高度、帘幕、菜单内容切换 |
+| Gentle spring | `cubic-bezier(.22,1.15,.36,1)` | 350–600ms | 商品卡、媒体、轻微 overshoot |
+| Playful overshoot | `cubic-bezier(.34,1.56,.64,1)` | 300–450ms | 徽标 pop、图标反馈；内容大元素少用 |
+| Snap | `cubic-bezier(.3,0,0,1)` | 180–280ms | 紧凑控件、开关、按钮按下回弹 |
+| Exit fast | `cubic-bezier(.4,0,1,1)` | 150–250ms | 退场、收起、Toast 离开 |
+| Linear | `linear` | 仅进度 | 进度条/加载；不要用于界面进出场 |
+
+### 时长刻度
+
+| 场景 | 建议 |
+|---|---|
+| 微交互 / hover / press | 120–220ms |
+| 紧凑控件 / 菜单行 | 180–300ms |
+| 标准 UI / 卡片 / Toast | 240–360ms |
+| Sheet / 全屏菜单 | 360–480ms（移动） / 280–400ms（桌面） |
+| 首屏 / 章节媒体 | 500–900ms |
+| 链接/内容 stagger | 每项 10–30ms，总延迟 ≤ 300ms |
+
+### Spring 参数（SwiftUI / 原生参考）
+
+来源：[SwiftUI Animation](https://developer.apple.com/documentation/swiftui/animation)、[WWDC23 Animate with springs](https://developer.apple.com/videos/play/wwdc2023/10158/)。
+
+| 预设 / 参数 | 语义 | 典型取值 |
+|---|---|---|
+| `.smooth` | 平滑、无回弹 | response 约 0.5s，dampingFraction 1.0 |
+| `.snappy` | 快速、少量回弹；可调 `extraBounce` | 基础 bounce 约 0.15 |
+| `.bouncy` | 更明显回弹、仍可调 | 高于 snappy 的 bounce |
+| `.spring(response:dampingFraction:blendDuration:)` | 自定义弹簧 | response 0.30–0.55；dampingFraction 0.80–1.0（1.0 无回弹） |
+| `interactiveSpring` | 手势/拖拽跟踪 | 较低 damping 以便可中断/重定向 |
+| `initialVelocity` / 速度交接 | 手势结束后保留速度 | 结束速度传给下一条 spring |
+
+- **response** 控制“多快到达目标”；**dampingFraction** 控制回弹量：1.0 临界阻尼（无回弹），低于 1.0 有回弹，高于 1.0 过阻尼、更慢。
+- 工作规则：先选最接近的预设，再只调一个参数——调速度改 response，调回弹改 dampingFraction/extraBounce；不要同时大幅调两者。
+- 大多数界面用 smooth/低回弹；只有徽标、开关、手势结束后的小控件用明显 bouncy。
+- 同一属性的多个 spring 可以混合；后一个动画能重定向前一个，保留速度时不要重新归零。
+
+### Web 数值弹簧参考
+
+```js
+// critically damped-ish UI spring (per frame)
+const spring = { stiffness: 170, damping: 24, mass: 1 };
+const a = (-spring.stiffness * (x - target) - spring.damping * v) / spring.mass;
+v += a * dt;
+x += v * dt;
+```
+
+| 用途 | stiffness | damping | 体感 |
+|---|---:|---:|---|
+| 轻量 hover/指针跟手 | 140–180 | 20–26 | 稳定、略跟手延迟 |
+| 菜单/Sheet settle | 180–240 | 22–30 | 快起、轻微阻尼 |
+| 弹跳徽标 | 220–320 | 12–18 | 有明显回弹，限制在短小元素 |
+| 指针倾斜/大媒体视差 | 110–150 | 18–24 | 大幅移动也不僵硬 |
+
+- 每帧 `dt` 限制在 0.032s 内，必要时用子步积分；`prefers-reduced-motion` 下直接清空 transform。
+- 交互过程中保留当前值/速度（不要每帧重置到 0）；松手时把手势速度作为 spring 的初始速度。
