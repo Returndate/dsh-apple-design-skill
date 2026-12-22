@@ -42,6 +42,7 @@ This skill does **not** require replicating Liquid Glass, and custom Liquid Glas
 | Official Apple motion/transition notes and extracted rules | `references/apple-official-motion-notes.md` |
 | 2026 HIG updates: Liquid Glass variants, iPhone Duo, macOS touch, widgets/Live Activities, icon formats | `references/apple-official-whats-new-2026.md` |
 | WWDC26 UI & system interaction for third-party apps: adaptivity, tab/sidebar/nav bars, menus, toolbars, branding, widgets | `references/apple-official-wwdc2026-ui-notes.md` |
+| Past WWDC (2018–2025) UI/system interaction highlights | `references/apple-official-wwdc-archive-ui-notes.md` |
 | Apple Store globalnav flyout: observed layout, curtain, height animation, mobile menu | `references/apple-official-store-flyout.md` |
 | Official component/accessibility notes: buttons, menus, sheets, disclosure, segmented, tab bars, resources | `references/apple-official-components-notes.md` |
 | Apple Writing & Settings: concise labels, on-state descriptions, error/empty copy, settings structure | `references/apple-official-writing-settings-notes.md` |

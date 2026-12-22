@@ -49,12 +49,13 @@
 - `references/interaction-affordance.md`：可点击/不可点击规则、按钮层级、Apple Store 风格多级 flyout 与移动 nested accordion、弹层滚动条位移修复
 - `references/apple-official-writing-settings-notes.md`：Apple HIG Writing / Settings 文案规则：短标签、只描述开启状态、错误与空状态、设置分组与 AI 味反模式
 - `references/apple-official-wwdc2026-ui-notes.md`：WWDC26 第三方应用 UI 与系统交互要点：全尺寸适配、tab/sidebar/nav bar、菜单、toolbar 可见性、品牌层、widgets / Live Activities
+- `references/apple-official-wwdc-archive-ui-notes.md`：往届 WWDC 2018–2025 的 UI 与系统交互要点：UIKit/SwiftUI 导航、sheet、菜单、列表配置、App Intents、Widgets、指针输入与弹簧
 - `references/apple-official-store-flyout.md`：Apple Store 官网 globalnav flyout 的实际测量、帘幕模糊、高度/链接动效与移动端全屏菜单观察记录
 - `references/apple-official-components-notes.md`：HIG Buttons / Menus / Pull-down / Pop-up / Sheets / Disclosure / Segmented / Tab bars / Accessibility 与 Apple Design Resources 的 Web 可用要点
 
 ## 版本
 
-当前插件版本 0.11.0。整合了 Apple HIG（2026-12-20 抓取）、HIG 配色/排版/组件/无障碍、2026 下半年更新（iOS 27 / macOS 27、iPhone Duo、触控 Mac、Widgets / Live Activities、Branding / App icons）、Apple.com 页面设计规范、弹簧/连续性网页动效手册、官方动效/排版/组件资料、Apple Store globalnav flyout 实测、多级导航菜单、交互可发现性、Sheet/购物袋 QA、iOS 26 Liquid Glass、pre-iOS 26（iOS 18 及更早）旧版约定、SF Pro tracking 表、Apple Design Resources 和可视化设置页。
+当前插件版本 0.11.1。整合了 Apple HIG（2026-12-20 抓取）、HIG 配色/排版/组件/无障碍、2026 下半年更新（iOS 27 / macOS 27、iPhone Duo、触控 Mac、Widgets / Live Activities、Branding / App icons）、Apple.com 页面设计规范、弹簧/连续性网页动效手册、官方动效/排版/组件资料、Apple Store globalnav flyout 实测、多级导航菜单、交互可发现性、Sheet/购物袋 QA、iOS 26 Liquid Glass、pre-iOS 26（iOS 18 及更早）旧版约定、SF Pro tracking 表、Apple Design Resources 和可视化设置页。
 
 页面交付门槛：不能只有配色正确但动效贫乏、菜单只有购物袋；必须提供动效故事板、首屏/滚动/交互/弹层/状态反馈，以及完整的桌面+移动导航与真实分类入口。
 
